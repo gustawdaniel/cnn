@@ -1,55 +1,84 @@
 from manim import *
 
-class GPTTransformerDiagram(Scene):
+class TransformerArchitecture(Scene):
     def construct(self):
-        self.camera.background_color = "#1e1e1e"
+        self.camera.background_color = "#ffffff"
 
-        title = Text("GPT-style Transformer Architecture", color=WHITE).scale(0.7).to_edge(UP)
-        self.play(FadeIn(title))
+        def block(name, width, height, color, text_color=BLACK):
+            rect = Rectangle(width=width, height=height, color=color, fill_opacity=1)
+            label = Text(name, font_size=20, color=text_color).move_to(rect.get_center())
+            return VGroup(rect, label)
 
-        # Embedding
-        embedding = Rectangle(width=2, height=1, color=BLUE).shift(LEFT * 5)
-        emb_label = Text("Token Embedding", font_size=24).move_to(embedding.get_center())
-        self.play(Create(embedding), Write(emb_label))
+        encoder_blocks = []
+        decoder_blocks = []
 
-        # Positional Encoding
-        pos_enc = Rectangle(width=2, height=1, color=GREEN).next_to(embedding, RIGHT, buff=0.5)
-        pos_label = Text("Positional Encoding", font_size=20).scale(0.9).move_to(pos_enc.get_center())
-        self.play(Create(pos_enc), Write(pos_label))
+        # Encoder stack: bottom to top
+        encoder_y = -2
+        encoder_x = -4
+        enc_colors = [BLUE, GREEN, BLUE, GREEN]  # Alternating colors for clarity
+        enc_labels = ["Input Embedding + Pos Encoding", "Multi-Head Attention", "Add & Norm", "Feed Forward"]
 
-        # Add vector (Embedding + Position)
-        plus = Text("+", font_size=40).next_to(pos_enc, RIGHT, buff=0.1)
-        combined = Rectangle(width=2, height=1, color=YELLOW).next_to(plus, RIGHT, buff=0.1)
-        combined_label = Text("Input to Transformer", font_size=20).scale(0.8).move_to(combined.get_center())
-        self.play(Write(plus), Create(combined), Write(combined_label))
+        for i, label in enumerate(enc_labels):
+            b = block(label, 3.2, 0.7, enc_colors[i % 2])
+            b.move_to([encoder_x, encoder_y + i * 1.0, 0])
+            encoder_blocks.append(b)
+            self.add(b)
 
-        # Transformer Blocks
-        num_layers = 3
-        transformer_blocks = VGroup()
-        for i in range(num_layers):
-            block = Rectangle(width=2.5, height=1.2, color=ORANGE)
-            block_label = Text(f"Block {i+1}", font_size=20).scale(0.8).move_to(block.get_center())
-            group = VGroup(block, block_label)
-            if i == 0:
-                group.next_to(combined, RIGHT, buff=0.7)
-            else:
-                group.next_to(transformer_blocks[-1], RIGHT, buff=0.4)
-            transformer_blocks.add(group)
-        self.play(*[Create(b[0]) for b in transformer_blocks], *[Write(b[1]) for b in transformer_blocks])
+        # Decoder stack: bottom to top
+        decoder_y = -2
+        decoder_x = 4
+        dec_colors = [BLUE, BLUE, GREEN, BLUE, GREEN, PURPLE]
+        dec_labels = [
+            "Output Embedding + Pos Encoding",
+            "Masked Multi-Head Attention",
+            "Add & Norm",
+            "Multi-Head Attention (enc-dec)",
+            "Add & Norm",
+            "Feed Forward"
+        ]
 
-        # Output Linear + Softmax
-        linear = Rectangle(width=2, height=1, color=PURPLE).next_to(transformer_blocks[-1], RIGHT, buff=0.7)
-        linear_label = Text("Linear + Softmax", font_size=22).scale(0.9).move_to(linear.get_center())
-        self.play(Create(linear), Write(linear_label))
+        for i, label in enumerate(dec_labels):
+            b = block(label, 3.6, 0.7, dec_colors[i % len(dec_colors)])
+            b.move_to([decoder_x, decoder_y + i * 1.0, 0])
+            decoder_blocks.append(b)
+            self.add(b)
 
-        # Final output
-        output = Rectangle(width=2, height=1, color=TEAL).next_to(linear, RIGHT, buff=0.5)
-        output_label = Text("Predicted Token", font_size=20).scale(0.9).move_to(output.get_center())
-        self.play(Create(output), Write(output_label))
+        # Output layer (top of decoder)
+        out = block("Linear + Softmax", 3.2, 0.7, ORANGE)
+        out.move_to([decoder_x, decoder_y + len(dec_labels) * 1.0, 0])
+        self.add(out)
 
-        # Arrows between each part
-        parts = [embedding, pos_enc, combined] + [b[0] for b in transformer_blocks] + [linear, output]
-        arrows = [Arrow(p.get_right(), parts[i+1].get_left(), buff=0.1, color=WHITE) for i, p in enumerate(parts[:-1])]
-        self.play(*[Create(arrow) for arrow in arrows])
+        # Arrows from encoder top to decoder attention
+        enc_to_dec = Arrow(
+            encoder_blocks[-1].get_right(),
+            decoder_blocks[3].get_left(),
+            buff=0.1,
+            stroke_width=2,
+            color=BLACK
+        )
+        self.add(enc_to_dec)
 
-        self.wait(2)
+        # Arrows from input to encoder and decoder bottoms
+        input_arrow = Arrow(
+            LEFT * 6,
+            encoder_blocks[0].get_left(),
+            buff=0.1,
+            stroke_width=2,
+            color=BLACK
+        )
+        output_arrow = Arrow(
+            RIGHT * 6,
+            decoder_blocks[0].get_right(),
+            buff=0.1,
+            stroke_width=2,
+            color=BLACK
+        )
+        self.add(input_arrow, output_arrow)
+
+        # Labels for encoder/decoder
+        encoder_label = Text("Encoder Stack", font_size=24, color=BLACK).next_to(encoder_blocks[-1], UP, buff=0.5)
+        decoder_label = Text("Decoder Stack", font_size=24, color=BLACK).next_to(out, UP, buff=0.5)
+        self.add(encoder_label, decoder_label)
+
+        # Wait to render as a still frame
+        self.wait()
