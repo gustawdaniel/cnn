@@ -1,28 +1,23 @@
-# Comparison of CNN and Linear
+# CNN benchmark
 
-Check cuda version
-
-```bash
-nvcc --version
-```
-
-https://pytorch.org/get-started/locally/
+Call
 
 ```bash
-pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+python main.py
 ```
 
-Get shakes pare
+to see
 
-```bash
-wget https://raw.githubusercontent.com/karpathy/makemore/refs/heads/master/names.txt
-wget https://raw.githubusercontent.com/karpathy/char-rnn/refs/heads/master/data/tinyshakespeare/input.txt
 ```
+MLP (25450 parameters)
+Test Accuracy: 95.64% | Loss: 0.14 | Learning time: 8.6s
 
-Bigram: raw example loss: `2.481260061264038`
+Tiny CNN (4266 parameters)
+Test Accuracy: 97.25% | Loss: 0.09 | Learning time: 9.3s
+ 
+CNN (26698 parameters)
+Test Accuracy: 98.65% | Loss: 0.04 | Learning time: 9.5s
 
-```text
-real    0m25.392s
-user    5m49.408s
-sys     0m4.958s
+Strong CNN (467818 parameters)
+Test Accuracy: 99.31% | Loss: 0.02 | Learning time: 19.0s
 ```

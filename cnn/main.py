@@ -1,16 +1,15 @@
-import torch
 import torch.nn as nn
 import torch.optim as optim
+import time
+import torch
+
 from torchvision import datasets, transforms
 from torch.utils.data import DataLoader
-import time
 
-# Ustawienia
 BATCH_SIZE = 64
 EPOCHS = 5
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-# Dane
 transform = transforms.ToTensor()
 train_data = datasets.MNIST(root="./data", train=True, download=True, transform=transform)
 test_data = datasets.MNIST(root="./data", train=False, download=True, transform=transform)
@@ -18,12 +17,11 @@ test_data = datasets.MNIST(root="./data", train=False, download=True, transform=
 train_loader = DataLoader(train_data, batch_size=BATCH_SIZE, shuffle=True)
 test_loader = DataLoader(test_data, batch_size=BATCH_SIZE)
 
-# MLP model
-# h = 128
-h = 32
+
 class MLP(nn.Module):
     def __init__(self):
         super().__init__()
+        h = 32
         self.model = nn.Sequential(
             nn.Flatten(),
             nn.Linear(28 * 28, h),
@@ -62,14 +60,13 @@ class CNN(nn.Module):
             nn.ReLU(),
             nn.MaxPool2d(2),                            # 16x7x7
             nn.Flatten(),
-            nn.Linear(16 * 7 * 7, 32),  # mniejsza warstwa ukryta
+            nn.Linear(16 * 7 * 7, 32),
             nn.ReLU(),
             nn.Linear(32, 10)
         )
 
     def forward(self, x):
         return self.net(x)
-
 
 class StrongCNN(nn.Module):
     def __init__(self):
@@ -144,8 +141,7 @@ def run_experiment(model_class, name):
     acc, loss = test(model, test_loader)
     print(f"Test Accuracy: {acc * 100:.2f}% | Loss: {loss:.2f} | Learning time: {duration:.1f}s")
 
-# Uruchom oba modele
 run_experiment(MLP, "MLP")
-run_experiment(CNN, "CNN")
 run_experiment(TinyCNN, "Tiny CNN")
+run_experiment(CNN, "CNN")
 run_experiment(StrongCNN, "Strong CNN")

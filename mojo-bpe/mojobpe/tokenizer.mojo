@@ -1,0 +1,26 @@
+from .utils import MergeManager,VocabManager
+from .utils.mostring import MoString
+
+trait Encoder:
+    def encode(self, text: String) -> List[Int]:
+        ...
+trait Decoder: 
+    def decode(self, ids:List[Int]) -> String:
+        ...
+trait Trainable:
+    def train(self, text:String,vocab_size:Int,verbose:Bool=False) -> None:
+        ...
+
+trait Persistable:
+    def load(self, s:String) -> None:
+        ...
+    def save(self, s:String) -> None:
+        ...
+
+trait Tokenizer(Encoder,Decoder,Trainable,Persistable):
+    def __init__(self: Self) -> Self:
+        ...
+    fn get_split_pattern(self) -> String:
+        ...
+    def clear(self):
+        ...

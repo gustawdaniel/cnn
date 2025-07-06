@@ -1,94 +1,91 @@
 from manim import *
 
-class TransformerFigureOne(Scene):
+class TransformerArchitecture(Scene):
     def construct(self):
-        self.camera.background_color = WHITE
+        self.camera.background_color = "#f5f5f5"  # light gray background
 
-        def labeled_box(label, width, height, color, font_size=20):
-            box = Rectangle(width=width, height=height, color=BLACK, fill_color=color, fill_opacity=1)
-            text = Text(label, font_size=font_size, color=BLACK).move_to(box.get_center())
-            return VGroup(box, text)
+        def create_block(text, width, height, fill_color, font_size=20):
+            rect = RoundedRectangle(width=width, height=height, corner_radius=0.1,
+                                    stroke_color=BLACK, fill_color=fill_color, fill_opacity=1)
+            label = Text(text, font_size=font_size, color=BLACK).move_to(rect.get_center())
+            return VGroup(rect, label)
 
-        # === Encoder Components ===
-        encoder_x = -4
-        y_start = -1.5
-        spacing = 1.1
+        def add_arrow(start, end, direction=DOWN, buff=0.05, curved=False):
+            if curved:
+                return CurvedArrow(start, end, angle=-PI/3, color=BLACK)
+            return Arrow(start, end, buff=buff, color=BLACK)
 
-        enc_mha = labeled_box("Multi-Head\nAttention", 2.5, 0.8, color="#f9dda4")  # peach
-        enc_norm1 = labeled_box("Add & Norm", 2.5, 0.5, color="#f7f7f7")
-        enc_ffn = labeled_box("Feed Forward", 2.5, 0.8, color="#add8e6")  # light blue
-        enc_norm2 = labeled_box("Add & Norm", 2.5, 0.5, color="#f7f7f7")
-
-        encoder_stack = VGroup(
-            enc_norm2, enc_ffn, enc_norm1, enc_mha
-        ).arrange(DOWN, buff=0.15).move_to([encoder_x, y_start, 0])
-
-        encoder_box = SurroundingRectangle(encoder_stack, buff=0.25, color=BLACK)
-        encoder_label = Text("Nx", font_size=20).next_to(encoder_box, UP, buff=0.1)
-
-        # === Decoder Components ===
-        decoder_x = 4
-
-        dec_masked_mha = labeled_box("Masked\nMulti-Head\nAttention", 2.8, 1.0, "#f9dda4")
-        dec_norm1 = labeled_box("Add & Norm", 2.8, 0.5, "#f7f7f7")
-        dec_mha = labeled_box("Multi-Head\nAttention", 2.8, 0.8, "#f9dda4")
-        dec_norm2 = labeled_box("Add & Norm", 2.8, 0.5, "#f7f7f7")
-        dec_ffn = labeled_box("Feed Forward", 2.8, 0.8, "#add8e6")
-        dec_norm3 = labeled_box("Add & Norm", 2.8, 0.5, "#f7f7f7")
-
-        decoder_stack = VGroup(
-            dec_norm3, dec_ffn, dec_norm2, dec_mha, dec_norm1, dec_masked_mha
-        ).arrange(DOWN, buff=0.15).move_to([decoder_x, y_start, 0])
-
-        decoder_box = SurroundingRectangle(decoder_stack, buff=0.25, color=BLACK)
-        decoder_label = Text("Nx", font_size=20).next_to(decoder_box, UP, buff=0.1)
-
-        # === Embedding + Positional Encoding ===
-        input_emb = labeled_box("Input\nEmbedding", 2.5, 0.6, "#f4c2c2").move_to([encoder_x, -3.5, 0])
-        input_pos = labeled_box("Positional\nEncoding", 2.5, 0.6, WHITE).next_to(input_emb, DOWN, buff=0.15)
-
-        output_emb = labeled_box("Output\nEmbedding", 2.8, 0.6, "#f4c2c2").move_to([decoder_x, -3.5, 0])
-        output_pos = labeled_box("Positional\nEncoding", 2.8, 0.6, WHITE).next_to(output_emb, DOWN, buff=0.15)
-
-        # Circle additions
-        plus_left = Text("+", font_size=28).next_to(input_emb, DOWN, buff=0.05)
-        plus_right = Text("+", font_size=28).next_to(output_emb, DOWN, buff=0.05)
-
-        # === Output Projection ===
-        linear = labeled_box("Linear", 2.8, 0.6, "#add8e6").move_to([decoder_x, 3.5, 0])
-        softmax = labeled_box("Softmax", 2.8, 0.6, "#c7e9c0").next_to(linear, UP, buff=0.15)
-        output_label = Text("Output\nProbabilities", font_size=20).next_to(softmax, UP)
-
-        # === Arrows ===
-        arrows = [
-            Arrow(input_pos.get_top(), encoder_stack[-1].get_bottom(), buff=0.1, stroke_width=1.5, color=BLACK),
-            Arrow(output_pos.get_top(), decoder_stack[-1].get_bottom(), buff=0.1, stroke_width=1.5, color=BLACK),
-            Arrow(decoder_stack[0].get_top(), linear.get_bottom(), buff=0.1, stroke_width=1.5, color=BLACK),
-            Arrow(linear.get_top(), softmax.get_bottom(), buff=0.1, stroke_width=1.5, color=BLACK),
+        # Encoder stack
+        encoder_blocks = [
+            create_block("Multi-Head Attention", 3, 0.6, "#f9dda4"),
+            create_block("Add & Norm", 3, 0.4, "#e0e0e0"),
+            create_block("Feed Forward", 3, 0.6, "#add8e6"),
+            create_block("Add & Norm", 3, 0.4, "#e0e0e0")
         ]
+        encoder = VGroup(*encoder_blocks).arrange(DOWN, buff=0.1)
 
-        # Encoder to Decoder cross-attention
-        cross = Arrow(
-            encoder_stack[0].get_right(),
-            decoder_stack[3].get_left(),
-            buff=0.1,
-            stroke_width=1.5,
-            color=BLACK
+        encoder_box = SurroundingRectangle(encoder, color=BLACK, buff=0.2)
+        encoder_label = Text("Nx", font_size=24).next_to(encoder_box, UP, buff=0.1)
+
+        # Decoder stack
+        decoder_blocks = [
+            create_block("Masked Multi-Head Attention", 3.2, 0.6, "#f9dda4"),
+            create_block("Add & Norm", 3.2, 0.4, "#e0e0e0"),
+            create_block("Multi-Head Attention", 3.2, 0.6, "#f9dda4"),
+            create_block("Add & Norm", 3.2, 0.4, "#e0e0e0"),
+            create_block("Feed Forward", 3.2, 0.6, "#add8e6"),
+            create_block("Add & Norm", 3.2, 0.4, "#e0e0e0")
+        ]
+        decoder = VGroup(*decoder_blocks).arrange(DOWN, buff=0.1)
+
+        decoder_box = SurroundingRectangle(decoder, color=BLACK, buff=0.2)
+        decoder_label = Text("Nx", font_size=24).next_to(decoder_box, UP, buff=0.1)
+
+        # Input/Output Embeddings
+        input_emb = create_block("Input Embedding", 3, 0.5, "#f4c2c2")
+        input_pos = create_block("Positional Encoding", 3, 0.5, WHITE)
+        plus_left = Text("+", font_size=24, color=BLACK)
+
+        output_emb = create_block("Output Embedding", 3.2, 0.5, "#f4c2c2")
+        output_pos = create_block("Positional Encoding", 3.2, 0.5, WHITE)
+        plus_right = Text("+", font_size=24, color=BLACK)
+
+        left_input_stack = VGroup(input_pos, plus_left, input_emb).arrange(DOWN, buff=0.1)
+        right_output_stack = VGroup(output_pos, plus_right, output_emb).arrange(DOWN, buff=0.1)
+
+        # Output Layer
+        linear = create_block("Linear", 3.2, 0.5, "#add8e6")
+        softmax = create_block("Softmax", 3.2, 0.5, "#c7e9c0")
+        output_final = VGroup(softmax, linear).arrange(DOWN, buff=0.1)
+        output_label = Text("Output Probabilities", font_size=20).next_to(softmax, UP)
+
+        # Positioning
+        left_input_stack.next_to(encoder, DOWN, buff=1)
+        encoder_group = VGroup(encoder, encoder_box, encoder_label).move_to([-4, 0, 0])
+        left_input_stack.next_to(encoder_group, DOWN)
+
+        decoder_group = VGroup(decoder, decoder_box, decoder_label).move_to([4, 0, 0])
+        right_output_stack.next_to(decoder_group, DOWN)
+        output_final.next_to(decoder_group, UP, buff=0.8)
+        output_label.next_to(output_final, UP)
+
+        # Arrows
+        arrows = VGroup(
+            add_arrow(input_pos.get_top(), encoder_blocks[0].get_bottom()),
+            add_arrow(output_pos.get_top(), decoder_blocks[-1].get_bottom()),
+            add_arrow(decoder_blocks[0].get_top(), output_final[-1].get_bottom()),
+            add_arrow(output_final[0].get_top(), output_label.get_bottom()),
+            add_arrow(encoder_blocks[-1].get_left(), decoder_blocks[2].get_right(), curved=True)
         )
 
-        # Inputs/outputs labels
-        inputs_label = Text("Inputs", font_size=20).next_to(input_pos, DOWN)
-        outputs_label = Text("Outputs\n(shifted right)", font_size=20).next_to(output_pos, DOWN)
+        # Inputs/Outputs Labels
+        input_text = Text("Inputs", font_size=20).next_to(input_emb, DOWN)
+        output_text = Text("Outputs (shifted right)", font_size=20).next_to(output_emb, DOWN)
 
-        # Add all
-        self.add(
-            encoder_stack, decoder_stack,
-            encoder_box, decoder_box,
-            encoder_label, decoder_label,
-            input_emb, input_pos, plus_left,
-            output_emb, output_pos, plus_right,
-            linear, softmax, output_label,
-            inputs_label, outputs_label,
-            *arrows, cross
+        all_elements = VGroup(
+            encoder_group, decoder_group,
+            left_input_stack, right_output_stack,
+            output_final, output_label,
+            arrows, input_text, output_text
         )
-        self.wait()
+        self.add(all_elements)
