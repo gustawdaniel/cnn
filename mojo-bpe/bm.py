@@ -1,76 +1,104 @@
 # benchmark
+from src.tokenizer import Tokenizer
+import time
+import os
+import random
+from datasets import load_dataset, DatasetDict, Dataset, IterableDatasetDict, IterableDataset
 
-class Tokenizer:
-    merges = {}
-    vocab = {}
 
-    def _get_stats(self, ids: list[int]):
-        counts = {}
-        for pair in zip(ids, ids[1:]):
-            counts[pair] = counts.get(pair, 0) + 1
-        return counts
+def read_random_utf8_fragment(path: str, size: int) -> str:
+    file_size = os.path.getsize(path)
 
-    def _merge(self, ids: list[int], pair: (int, int), idx: int):
-        newids: list[int] = []
-        i: int = 0
-        while i < len(ids):
-            if i < len(ids) - 1 and ids[i] == pair[0] and ids[i + 1] == pair[1]:
-                newids.append(idx)
-                i += 2
-            else:
-                newids.append(ids[i])
-                i += 1
-        return newids
+    # Read a bit more than needed (to account for UTF-8 character size)
+    buffer_size = size * 4  # max UTF-8 char = 4 bytes
+    start = random.randint(0, max(0, file_size - buffer_size))
 
-    def train(self, text: str, vocab_size: int, verbose: bool = False):
-        tokens: bytes = text.encode("utf-8")
-        tokens: list[int] = list(map(int, tokens))
+    with open(path, "rb") as f:
+        f.seek(start)
+        data = f.read(buffer_size)
 
-        ids = list(tokens) # copy so we don't destroy the original list
+    # Decode and trim to exact character length
+    text = data.decode("utf-8", errors="ignore")
+    return text[:size]
 
-        num_merges = vocab_size - 256
-        for i in range(num_merges):
-            stats = self._get_stats(ids)
-            pair = max(stats, key=stats.get)
-            idx = 256 + i
-            if verbose:
-                print(f"merging {pair} into a new token {idx}")
-            ids = self._merge(ids, pair, idx)
-            self.merges[pair] = idx
 
-        self.vocab = {idx: bytes([idx]) for idx in range(256)}
-        for (p0, p1), idx in self.merges.items():
-            self.vocab[idx] = self.vocab[p0] + self.vocab[p1]
+def benchmark_tokenizer(
+        # dataset: DatasetDict | Dataset | IterableDatasetDict | IterableDataset,
+        selected_text: str,
+        text_size: int,
+        fragment_size: int,
+        merges_count: int,
+        verbose: bool,
+):
+    text = selected_text[:text_size]
+    fragment = selected_text[text_size:text_size + fragment_size]
 
-    def decode(self, ids: list[int]) -> str:
-      # given ids (list of integers), return Python string
-      tokens = b"".join(self.vocab[idx] for idx in ids)
-      text = tokens.decode("utf-8", errors="replace")
-      return text
+    assert len(text) == text_size, f"Text expected length {text_size} but actually {len(text)}"
+    assert len(fragment) == fragment_size, f"Fragment expected length {fragment_size} but actually {len(fragment)}"
 
-    def encode(self, text: str) -> list[int]:
-        # given a string, return list of integers (the tokens)
-        tokens = list(text.encode("utf-8"))
-        while len(tokens) >= 2:
-            stats = self._get_stats(tokens)
-            pair = min(stats, key=lambda p: self.merges.get(p, float("inf")))
-            if pair not in self.merges:
-                break  # nothing else can be merged
-            idx = self.merges[pair]
-            tokens = self._merge(tokens, pair, idx)
-        return tokens
-
-if __name__ == "__main__":
-    # build merges
-    text = open('text.txt', 'r').read()
-    fragment = "all the world"
-
+    start_train = time.perf_counter_ns()
     tokenizer = Tokenizer()
-    tokenizer.train(text, 256 + 20, True)
+    tokenizer.train(
+        text,
+        256 + merges_count,
+        verbose
+    )
+    end_train = time.perf_counter_ns()
+
     # encode
 
+    start_encode = time.perf_counter_ns()
     tokens = tokenizer.encode(fragment)
-    print(tokens)
+    end_encode = time.perf_counter_ns()
+
+    pair_tokens = sum(x > 256 for x in tokens)
+    if verbose:
+        print(pair_tokens, tokens)
+
     # decode
+    start_decode = time.perf_counter_ns()
     out = tokenizer.decode(tokens)
-    print(out)
+    end_decode = time.perf_counter_ns()
+
+    if verbose:
+        print(out)
+
+    def ns_to_ms(ns: int) -> float:
+        return float(ns) / 1e6
+
+    language = "python"
+
+    result = {
+        "text_size": text_size,
+        "fragment_size": fragment_size,
+        "merges_count": merges_count,
+        "train_time_ms": ns_to_ms(end_train - start_train),
+        "encode_time_ms": ns_to_ms(end_encode - start_encode),
+        "decode_time_ms": ns_to_ms(end_decode - start_decode),
+        "pair_tokens": pair_tokens,
+        "language": language
+    }
+
+    for key, value in result.items():
+        print(key, value)
+
+
+if __name__ == "__main__":
+    text_size = 100
+    fragment_size = 10
+    merges_count = 20
+
+    selected_text = read_random_utf8_fragment(
+        "wikitext.txt",
+        text_size + fragment_size
+    )
+
+    verbose = False
+
+    benchmark_tokenizer(
+        selected_text,
+        text_size,
+        fragment_size,
+        merges_count,
+        verbose
+    )

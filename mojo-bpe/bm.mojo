@@ -1,176 +1,142 @@
-from hashlib.hasher import Hasher
+from src.tokenizer import Tokenizer
+import time
+from random import seed, random_ui64
+import os
+from testing import assert_equal
+
+def count_pair_tokens(tokens: List[UInt16]) -> Int:
+    var count: Int = 0
+    for t in tokens:
+        if t > 256:
+            count += 1
+    return count
 
 @fieldwise_init
-struct UInt16Pair(Copyable, Movable, Hashable, EqualityComparable, Writable):
-    var a: UInt16
-    var b: UInt16
-
-    fn __eq__(self, other: Self) -> Bool:
-        return self.a == other.a and self.b == other.b
-
-    fn __ne__(self, other: Self) -> Bool:
-        return self.a != other.a or self.b != other.b
-
-    fn __is__(self, other: NoneType) -> Bool:
-        return False
-
-    fn __hash__[H: Hasher](self, mut hasher: H):
-        hasher.update(self.a)
-        hasher.update(self.b)
+struct Measurement(Writable):
+    var text_size: Int
+    var fragment_size: Int
+    var merges_count: Int
+    var train_time_ms: Float64
+    var encode_time_ms: Float64
+    var decode_time_ms: Float64
+    var pair_tokens: Int
+    var language: String
 
     fn write_to[W: Writer](self, mut writer: W):
-        var string = "Pair"
-        # Write a single `Span[Byte]`:
-        writer.write_bytes(string.as_bytes())
-        # Pass multiple args that can be converted to a `Span[Byte]`:
-        writer.write("(", self.a, ", ", self.b, ")")
+        writer.write("text_size ", self.text_size, "\n")
+        writer.write("fragment_size ", self.fragment_size, "\n")
+        writer.write("merges_count ", self.merges_count, "\n")
+        writer.write("train_time_ms ", self.train_time_ms, "\n")
+        writer.write("encode_time_ms ", self.encode_time_ms, "\n")
+        writer.write("decode_time_ms ", self.decode_time_ms, "\n")
+        writer.write("pair_tokens ", self.pair_tokens, "\n")
+        writer.write("language ", self.language)
 
+def max_int(a: Int, b: Int) -> Int:
+    if a > b:
+        return a
+    else:
+        return b
 
-struct Tokenizer():
-    @staticmethod
-    fn _string_to_utf8_bytes(text: String) -> List[UInt16]:
-        var byte_list = List[UInt16]()
-        var raw = text.as_bytes()
-        for b in raw:
-    #         // convert signed byte to unsigned
-            var ub: UInt16 = UInt16(b)
-            byte_list.append(ub)
-        return byte_list
+def read_random_utf8_fragment(
+    path: String,
+    size: Int
+) -> String:
+    var file_size = os.path.getsize(path)
 
-    @staticmethod
-    fn _map_to_int(items: List[UInt16]) -> List[Int]:
-        var result = List[Int]()
-        for item in items:
-            result.append(Int(item))
-        return result
+    # Read a bit more than needed (to account for UTF-8 character size)
+    var buffer_size = size * 4  # max UTF-8 char = 4 bytes
+    var start = random_ui64(0, max_int(0, file_size - buffer_size))
 
-    @staticmethod
-    fn _get_stats(ids: List[UInt16]) -> Dict[UInt16Pair, Int]:
-        var counts: Dict[UInt16Pair, Int] = Dict[UInt16Pair, Int]()
+#     print("max_int", max_int(0, file_size - buffer_size))
+#     print("start", start)
 
-        var n = ids.__len__()
-        if n < 2:
-            return counts
+    with open(path, "r") as f:
+        _ = f.seek(start)
+        data = f.read_bytes(buffer_size)
 
-        for i in range(n - 1):
-            var pair = UInt16Pair(ids[i], ids[i + 1])
-            var current = counts.get(pair, 0)
-            counts[pair] = current + 1
+    # Decode and trim to exact character length
+    var text = String()
+    var byte_list = Tokenizer._to_byte_list(data)  # List[Byte]
+    text.write_bytes(byte_list)
+    return text[:size]
 
-        return counts
+def benchmark_tokenizer(
+    selected_text: String,
+    text_size: Int,
+    fragment_size: Int,
+    merges_count: Int,
+    verbose: Bool
+):
+    var text = selected_text[:text_size]
+    var fragment = selected_text[text_size:text_size + fragment_size]
 
-    @staticmethod
-    fn _get_max_pair(stats: Dict[UInt16Pair, Int]) -> Optional[UInt16Pair]:
-        var max_count = 0
-        var max_pair: Optional[UInt16Pair] = None
+    assert_equal(len(text), text_size, String("Text expected length {} but actually {}").format(text_size, len(text)))
+    assert_equal(len(fragment), fragment_size, String("Fragment expected length {}  but actually {}").format(fragment_size, len(fragment)))
 
-        for e in stats.items():
-            if e.value > max_count:
-                max_count = e.value
-                max_pair = e.key
-
-        return max_pair
-
-    @staticmethod
-    def _merge(ids: List[UInt16], pair: UInt16Pair, idx: UInt16) -> List[UInt16]:
-      var newids: List[UInt16] = List[UInt16]()
-      var i: Int = 0
-      while i < len(ids):
-        if i < len(ids) - 1 and ids[i] == pair.a and ids[i+1] == pair.b:
-          newids.append(idx)
-          i += 2
-        else:
-          newids.append(ids[i])
-          i += 1
-      return newids
-
-    @staticmethod
-    def _get_min_pair_by_merges(
-        stats: Dict[UInt16Pair, Int],
-        merges: Dict[UInt16Pair, Int]
-    ) -> Optional[UInt16Pair]:
-        for merge in merges.keys():
-            for stat in stats.keys():
-                if merge == stat:
-                    return merge
-        return None
-
-    @staticmethod
-    fn _to_byte_list(u8s: List[UInt8]) -> List[Byte]:
-        var bytes = List[Byte](capacity=len(u8s))
-        for u in u8s:
-            bytes.append(Byte(u))  # Convert UInt8 → Byte (SIMD[uint8, 1])
-        return bytes
-
-    var merges: Dict[UInt16Pair, Int] # (int, int) -> int
-    var vocab: Dict[Int, List[UInt8]]
-
-    fn __init__(out self):
-        self.merges = Dict[UInt16Pair, Int]() # (int, int) -> int
-        self.vocab = Dict[Int, List[UInt8]]()
-
-    def train(mut self, text: String, vocab_size: Int, verbose: Bool = False) -> None:
-        var tokens = Tokenizer._string_to_utf8_bytes(text)
-#         print(Tokenizer._map_to_int(tokens).__str__())
-        var ids: List[UInt16] = tokens # copy so we don't destroy the original list
-
-        var num_merges = vocab_size - 256
-
-        for i in range(num_merges):
-            var stats = Tokenizer._get_stats(ids)
-            var pair: Optional[UInt16Pair] = Tokenizer._get_max_pair(stats)
-            if not pair:
-                break
-            idx = 256 + i
-            if verbose:
-                print("merging ",pair.value()," into a new token ", idx)
-            ids = Tokenizer._merge(ids, pair.value(), idx)
-            self.merges[pair.value()] = idx
-
-
-        for idx in range(256):
-            self.vocab[idx] = [idx]
-        for merge_item in self.merges.items(): # (p0, p1), idx
-            var cp = self.vocab[Int(merge_item.key.a)].copy()
-            cp.extend(self.vocab[Int(merge_item.key.b)])
-            self.vocab[merge_item.value] = cp
-
-    def encode(self, text: String) -> List[UInt16]:
-      tokens = Tokenizer._string_to_utf8_bytes(text)
-      while len(tokens) >= 2:
-        stats = Tokenizer._get_stats(tokens)
-        var pair: Optional[UInt16Pair] = Tokenizer._get_min_pair_by_merges(
-            stats,
-            self.merges
-        )
-        if not pair:
-          break # nothing else can be merged
-        var idx = self.merges[pair.value()]
-        tokens = Tokenizer._merge(tokens, pair.value(), idx)
-      return tokens
-
-    def decode(self, ids: List[UInt16]) -> String:
-        var text = String()
-        for idx in ids:
-            var u8_list = self.vocab[Int(idx)]  # List[UInt8]
-            var byte_list = Tokenizer._to_byte_list(u8_list)  # List[Byte]
-            text.write_bytes(byte_list)  # Now it's Span[Byte]
-
-        return text
-
-def main():
-    # build merges
-    with open('text.txt', 'r') as file:
-        text = file.read()
-    fragment = "all the world"
-
+    var start_train = time.perf_counter_ns()
     tokenizer = Tokenizer()
-    tokenizer.train(text, 256 + 20, True)
-    # encode
+    tokenizer.train(
+        text,
+        256 + merges_count,
+        verbose
+    )
+    var end_train = time.perf_counter_ns()
 
+    # encode
+    var start_encode = time.perf_counter_ns()
     tokens = tokenizer.encode(fragment)
-    print(Tokenizer._map_to_int(tokens).__str__())
+    var end_encode = time.perf_counter_ns()
+
+    var pair_tokens = count_pair_tokens(tokens)
+    if verbose:
+        print(pair_tokens, Tokenizer._map_to_int(tokens).__str__())
 
     # decode
+    var start_decode = time.perf_counter_ns()
     output = tokenizer.decode(tokens)
-    print(output)
+    var end_decode = time.perf_counter_ns()
+
+    if verbose:
+        print(output)
+
+    # Convert ns to milliseconds or seconds
+    def ns_to_ms(ns: Int) -> Float64:
+        return  Float64(ns) / 1e6
+
+    var language = "mojo"
+
+    var result = Measurement(
+        text_size,
+        fragment_size,
+        merges_count,
+        ns_to_ms(end_train - start_train),
+        ns_to_ms(end_encode - start_encode),
+        ns_to_ms(end_decode - start_decode),
+        pair_tokens,
+        language
+    )
+
+    print(result)
+
+def main():
+    seed()
+
+    var text_size = 100
+    var fragment_size = 10
+    var merges_count = 20
+
+    var selected_text = read_random_utf8_fragment(
+        "wikitext.txt",
+        text_size + fragment_size
+    )
+
+    var verbose = False
+
+    benchmark_tokenizer(
+        selected_text,
+        text_size,
+        fragment_size,
+        merges_count,
+        verbose
+    )
