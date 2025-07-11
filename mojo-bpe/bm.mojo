@@ -32,6 +32,19 @@ struct Measurement(Writable):
         writer.write("pair_tokens ", self.pair_tokens, "\n")
         writer.write("language ", self.language)
 
+    def write_to_ndjson(self, mut file: FileHandle):
+#         pass
+        file.write("{")
+        file.write("\"text_size\": ", self.text_size, ", ")
+        file.write("\"fragment_size\": ", self.fragment_size, ", ")
+        file.write("\"merges_count\": ", self.merges_count, ", ")
+        file.write("\"train_time_ms\": ", self.train_time_ms, ", ")
+        file.write("\"encode_time_ms\": ", self.encode_time_ms, ", ")
+        file.write("\"decode_time_ms\": ", self.decode_time_ms, ", ")
+        file.write("\"pair_tokens\": ", self.pair_tokens, ", ")
+        file.write("\"language\": \"", self.language, "\"")
+        file.write("}\n")
+
 def max_int(a: Int, b: Int) -> Int:
     if a > b:
         return a
@@ -66,7 +79,8 @@ def benchmark_tokenizer(
     text_size: Int,
     fragment_size: Int,
     merges_count: Int,
-    verbose: Bool
+    verbose: Bool,
+    mut res_file: FileHandle
 ):
     var text = selected_text[:text_size]
     var fragment = selected_text[text_size:text_size + fragment_size]
@@ -118,25 +132,46 @@ def benchmark_tokenizer(
     )
 
     print(result)
+    result.write_to_ndjson(res_file)
 
 def main():
     seed()
 
-    var text_size = 100
-    var fragment_size = 10
-    var merges_count = 20
-
-    var selected_text = read_random_utf8_fragment(
-        "wikitext.txt",
-        text_size + fragment_size
-    )
-
+    var res_file = open("results.ndjson", "w")
     var verbose = False
 
-    benchmark_tokenizer(
-        selected_text,
-        text_size,
-        fragment_size,
-        merges_count,
-        verbose
-    )
+    # Define exponential ranges
+    var text_sizes = [64, 128, 256, 512, 1024]
+    var fragment_sizes = [4, 8, 16, 32, 64]
+    var merges_counts = [4, 8, 16, 32, 64, 128]
+
+#     var text_sizes: List[Int] = [32, 48, 64, 96, 128, 192, 256, 384, 512, 768, 1024, 1536, 2048, 3072, 4096, 6144, 8192]
+#     var fragment_sizes: List[Int] = [2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512, 768, 1024]
+#     var merges_counts: List[Int] = [2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512]
+
+    print("text_sizes", text_sizes.__str__())
+    print("fragment_sizes", fragment_sizes.__str__())
+    print("merges_counts", merges_counts.__str__())
+#     return
+
+    for text_size in text_sizes:
+        for fragment_size in fragment_sizes:
+            # Skip if fragment is too large compared to text
+            if fragment_size > text_size // 2:
+                continue
+
+
+            for merges_count in merges_counts:
+                var selected_text = read_random_utf8_fragment(
+                    "wikitext.txt",
+                    Int(text_size + fragment_size)
+                )
+
+                benchmark_tokenizer(
+                    selected_text,
+                    text_size,
+                    fragment_size,
+                    merges_count,
+                    verbose,
+                    res_file
+                )

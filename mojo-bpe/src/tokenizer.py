@@ -1,6 +1,8 @@
 class Tokenizer:
-    merges = {}
-    vocab = {}
+
+    def __init__(self):
+        self.merges = {}
+        self.vocab = {}
 
     def _get_stats(self, ids: list[int]):
         counts = {}
@@ -21,6 +23,9 @@ class Tokenizer:
         return newids
 
     def train(self, text: str, vocab_size: int, verbose: bool = False):
+        self.merges.clear()
+        self.vocab.clear()
+
         tokens: bytes = text.encode("utf-8")
         tokens: list[int] = list(map(int, tokens))
 
@@ -29,6 +34,8 @@ class Tokenizer:
         num_merges = vocab_size - 256
         for i in range(num_merges):
             stats = self._get_stats(ids)
+            if not stats:
+                break
             pair = max(stats, key=stats.get)
             idx = 256 + i
             if verbose:
