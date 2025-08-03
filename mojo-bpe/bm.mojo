@@ -12,7 +12,7 @@ def count_pair_tokens(tokens: List[UInt16]) -> Int:
     return count
 
 @fieldwise_init
-struct Measurement(Writable):
+struct Measurement(Writable, Copyable, Movable):
     var text_size: Int
     var fragment_size: Int
     var merges_count: Int
@@ -33,7 +33,6 @@ struct Measurement(Writable):
         writer.write("language ", self.language)
 
     def write_to_ndjson(self, mut file: FileHandle):
-#         pass
         file.write("{")
         file.write("\"text_size\": ", self.text_size, ", ")
         file.write("\"fragment_size\": ", self.fragment_size, ", ")
@@ -56,32 +55,26 @@ def read_random_utf8_fragment(
     size: Int
 ) -> String:
     var file_size = os.path.getsize(path)
-
-    # Read a bit more than needed (to account for UTF-8 character size)
     var buffer_size = size * 4  # max UTF-8 char = 4 bytes
     var start = random_ui64(0, max_int(0, file_size - buffer_size))
-
-#     print("max_int", max_int(0, file_size - buffer_size))
-#     print("start", start)
 
     with open(path, "r") as f:
         _ = f.seek(start)
         data = f.read_bytes(buffer_size)
 
-    # Decode and trim to exact character length
     var text = String()
-    var byte_list = Tokenizer._to_byte_list(data)  # List[Byte]
+    var byte_list = Tokenizer._to_byte_list(data)
     text.write_bytes(byte_list)
     return text[:size]
 
+# Refactored benchmark_tokenizer to return Measurement instead of writing to file
 def benchmark_tokenizer(
     selected_text: String,
     text_size: Int,
     fragment_size: Int,
     merges_count: Int,
-    verbose: Bool,
-    mut res_file: FileHandle
-):
+    verbose: Bool
+) -> Measurement:
     var text = selected_text[:text_size]
     var fragment = selected_text[text_size:text_size + fragment_size]
 
@@ -89,7 +82,7 @@ def benchmark_tokenizer(
     assert_equal(len(fragment), fragment_size, String("Fragment expected length {}  but actually {}").format(fragment_size, len(fragment)))
 
     var start_train = time.perf_counter_ns()
-    tokenizer = Tokenizer()
+    var tokenizer = Tokenizer()
     tokenizer.train(
         text,
         256 + merges_count,
@@ -97,30 +90,27 @@ def benchmark_tokenizer(
     )
     var end_train = time.perf_counter_ns()
 
-    # encode
     var start_encode = time.perf_counter_ns()
-    tokens = tokenizer.encode(fragment)
+    var tokens = tokenizer.encode(fragment)
     var end_encode = time.perf_counter_ns()
 
     var pair_tokens = count_pair_tokens(tokens)
     if verbose:
         print(pair_tokens, Tokenizer._map_to_int(tokens).__str__())
 
-    # decode
     var start_decode = time.perf_counter_ns()
-    output = tokenizer.decode(tokens)
+    var output = tokenizer.decode(tokens)
     var end_decode = time.perf_counter_ns()
 
     if verbose:
         print(output)
 
-    # Convert ns to milliseconds or seconds
     def ns_to_ms(ns: Int) -> Float64:
-        return  Float64(ns) / 1e6
+        return Float64(ns) / 1e6
 
     var language = "mojo"
 
-    var result = Measurement(
+    return Measurement(
         text_size,
         fragment_size,
         merges_count,
@@ -131,35 +121,33 @@ def benchmark_tokenizer(
         language
     )
 
-    print(result)
-    result.write_to_ndjson(res_file)
-
 def main():
     seed()
 
+    # Open file once at the start
     var res_file = open("results.ndjson", "w")
     var verbose = False
 
     # Define exponential ranges
-    var text_sizes = [64, 128, 256, 512, 1024]
-    var fragment_sizes = [4, 8, 16, 32, 64]
-    var merges_counts = [4, 8, 16, 32, 64, 128]
+#     var text_sizes = [64, 128, 256, 512, 1024]
+#     var fragment_sizes = [4, 8, 16, 32, 64]
+#     var merges_counts = [4, 8, 16, 32, 64, 128]
 
-#     var text_sizes: List[Int] = [32, 48, 64, 96, 128, 192, 256, 384, 512, 768, 1024, 1536, 2048, 3072, 4096, 6144, 8192]
-#     var fragment_sizes: List[Int] = [2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512, 768, 1024]
-#     var merges_counts: List[Int] = [2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512]
+    var text_sizes = [16*8192]
+    var fragment_sizes = [16*1024]
+    var merges_counts = [4*512]
 
     print("text_sizes", text_sizes.__str__())
     print("fragment_sizes", fragment_sizes.__str__())
     print("merges_counts", merges_counts.__str__())
-#     return
+
+    # Collect results in a list
+    var results = List[Measurement]()
 
     for text_size in text_sizes:
         for fragment_size in fragment_sizes:
-            # Skip if fragment is too large compared to text
             if fragment_size > text_size // 2:
                 continue
-
 
             for merges_count in merges_counts:
                 var selected_text = read_random_utf8_fragment(
@@ -167,11 +155,20 @@ def main():
                     Int(text_size + fragment_size)
                 )
 
-                benchmark_tokenizer(
+                # Call benchmark_tokenizer and store result
+                var result = benchmark_tokenizer(
                     selected_text,
                     text_size,
                     fragment_size,
                     merges_count,
-                    verbose,
-                    res_file
+                    verbose
                 )
+                print(result)
+                results.append(result)
+
+    # Write all results to file after the loop
+    for result in results:
+        result.write_to_ndjson(res_file)
+
+    # Close the file
+    res_file.close()

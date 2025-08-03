@@ -1,0 +1,1 @@
+{"text_size": 131072, "fragment_size": 16384, "merges_count": 2048, "train_time_ms": 2773.498708, "encode_time_ms": 2447.177535, "decode_time_ms": 0.336873, "pair_tokens": 4271, "language": "mojo"}

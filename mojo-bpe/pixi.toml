@@ -8,6 +8,6 @@ version = "0.1.0"
 [tasks]
 
 [dependencies]
-modular = ">=25.5.0.dev2025070207,<26"
-python = ">=3.11,<3.13"
+modular = ">=25.5.0.dev2025071818,<26"
+python = ">=3.13.5,<3.14"
 pygame = ">=2.6.1,<3"

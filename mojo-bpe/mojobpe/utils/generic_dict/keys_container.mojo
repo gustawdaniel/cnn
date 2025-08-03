@@ -45,7 +45,7 @@ struct KeysContainer[KeyEndType: DType = DType.uint32](Sized, KeysBuilder):
         self.capacity = capacity
         self.key_size = 0
 
-    fn __copyinit__(existing: Self) -> Self:
+    fn __copyinit__(out self, existing: Self) -> Self:
         self.allocated_bytes = existing.allocated_bytes
         self.count = existing.count
         self.capacity = existing.capacity
@@ -55,7 +55,7 @@ struct KeysContainer[KeyEndType: DType = DType.uint32](Sized, KeysBuilder):
         self.keys_end = UnsafePointer[Scalar[KeyEndType]].alloc(self.allocated_bytes)
         memcpy(self.keys_end, existing.keys_end, self.capacity)
 
-    fn __moveinit__(owned existing: Self) -> Self:
+    fn __moveinit__(out self, owned existing: Self) -> Self:
         self.allocated_bytes = existing.allocated_bytes
         self.count = existing.count
         self.capacity = existing.capacity
@@ -68,7 +68,7 @@ struct KeysContainer[KeyEndType: DType = DType.uint32](Sized, KeysBuilder):
         self.keys_end.free()
 
     @always_inline  
-    fn add[T: DType, size: Int](inout self, value: SIMD[T, size]):
+    fn add[T: DType, size: Int]( self, value: SIMD[T, size]):
         var prev_end = 0 if self.count == 0 else self.keys_end[self.count - 1]
         var key_length = size * T.sizeof()
         var old_key_size = self.key_size
@@ -89,7 +89,7 @@ struct KeysContainer[KeyEndType: DType = DType.uint32](Sized, KeysBuilder):
         self.keys.store(prev_end + old_key_size, bitcast[DType.uint8, size * T.sizeof()](value))
 
     @always_inline
-    fn add_buffer[T: DType](inout self, pointer: UnsafePointer[Scalar[T]], size: Int):
+    fn add_buffer[T: DType]( self, pointer: UnsafePointer[Scalar[T]], size: Int):
         var prev_end = 0 if self.count == 0 else self.keys_end[self.count - 1]
         var key_length = size * T.sizeof()
         var old_key_size = self.key_size
@@ -110,7 +110,7 @@ struct KeysContainer[KeyEndType: DType = DType.uint32](Sized, KeysBuilder):
         memcpy(self.keys.offset(int(prev_end + old_key_size)), pointer.bitcast[DType.uint8](), key_length)
 
     @always_inline
-    fn end_key(inout self):
+    fn end_key( self):
         var prev_end = 0 if self.count == 0 else self.keys_end[self.count - 1]
         var count = self.count + 1
         if count >= self.capacity:
@@ -126,7 +126,7 @@ struct KeysContainer[KeyEndType: DType = DType.uint32](Sized, KeysBuilder):
         self.key_size = 0
 
     @always_inline
-    fn drop_last(inout self):
+    fn drop_last( self):
         self.count -= 1
 
     @always_inline
@@ -142,7 +142,7 @@ struct KeysContainer[KeyEndType: DType = DType.uint32](Sized, KeysBuilder):
         return KeyRef(self.keys.offset(start), length)
 
     @always_inline
-    fn clear(inout self):
+    fn clear( self):
         self.count = 0
 
     @always_inline

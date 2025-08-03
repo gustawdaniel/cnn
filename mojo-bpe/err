@@ -1,0 +1,437 @@
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:10:39: error: invalid call to 'add_buffer': failed to infer implicit parameter 'mut' of argument 'pointer' type 'Origin'
+        keys_builder.add_buffer[UInt8](self.name.unsafe_ptr(), len(self.name))
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:10:39: note: failed to infer parameter #2, parameter isn't used in any argument
+        keys_builder.add_buffer[UInt8](self.name.unsafe_ptr(), len(self.name))
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:4:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/keys_container.mojo:23:8: note: function declared here
+    fn add_buffer[T: AnyType]( self, pointer: Pointer[T], size: Int): ...
+       ^
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:47:31: error: use of unknown declaration 'DTypePointer'
+            self.key_hashes = DTypePointer[KeyCountType].alloc(self.capacity)
+                              ^~~~~~~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:49:31: error: use of unknown declaration 'DTypePointer'
+            self.key_hashes = DTypePointer[KeyCountType].alloc(0)
+                              ^~~~~~~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:51:30: error: use of unknown declaration 'DTypePointer'
+        self.slot_to_index = DTypePointer[KeyCountType].alloc(self.capacity)
+                             ^~~~~~~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:67:31: error: use of unknown declaration 'DTypePointer'
+            self.key_hashes = DTypePointer[KeyCountType].alloc(self.capacity)
+                              ^~~~~~~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:70:31: error: use of unknown declaration 'DTypePointer'
+            self.key_hashes = DTypePointer[KeyCountType].alloc(0)
+                              ^~~~~~~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:72:30: error: use of unknown declaration 'DTypePointer'
+        self.slot_to_index = DTypePointer[KeyCountType].alloc(self.capacity)
+                             ^~~~~~~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:112:25: error: invalid call to '_rehash': invalid use of mutating method on rvalue of type 'Dict[V, hash, KeyCountType, KeyOffsetType, destructive, caching_hashes]'
+            self._rehash()
+            ~~~~~~~~~~~~^~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:183:8: note: function declared here
+    fn _rehash(mut self) raises:
+       ^
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:4:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/keys_container.mojo:92:47: error: use of unknown declaration 'DTypePointer'
+    fn add_buffer[T: AnyType]( self, pointer: DTypePointer[T], size: Int):
+                                              ^~~~~~~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:113:19: error: invalid call to 'accept': could not deduce parameter 'T' of callee 'accept'
+        key.accept(self.keys)
+        ~~~~~~~~~~^~~~~~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:113:24: note: failed to infer parameter 'T', argument type 'KeysContainer[KeyOffsetType]' does not conform to trait 'KeysBuilder'
+        key.accept(self.keys)
+                   ~~~~^~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:4:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/keys_container.mojo:5:8: note: function declared here
+    fn accept[T: KeysBuilder](self, keys_builder: T): ...
+       ^
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:114:26: error: invalid call to 'end_key': invalid use of mutating method on rvalue of type 'KeysContainer[KeyOffsetType]'
+        self.keys.end_key()
+        ~~~~~~~~~~~~~~~~~^~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:4:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/keys_container.mojo:113:8: note: function declared here
+    fn end_key(mut self):
+       ^
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:125:42: error: no matching method in call to 'store'
+                    self.key_hashes.store(slot, key_hash)
+                    ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: could not deduce positional-only parameter #6 of callee 'store'
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:125:49: note: failed to infer parameter #6, parameter inferred to two different values: 'uint32' and 'KeyCountType', try `rebind` them to one type if they will be concretized to the same type
+                    self.key_hashes.store(slot, key_hash)
+                                                ^~~~~~~~
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: could not deduce positional-only parameter #5 of callee 'store'
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:125:49: note: failed to infer parameter #5, parameter inferred to two different values: 'uint32' and 'KeyCountType', try `rebind` them to one type if they will be concretized to the same type
+                    self.key_hashes.store(slot, key_hash)
+                                                ^~~~~~~~
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 2 positional arguments, got 3
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:126:35: error: no matching method in call to 'append'
+                self.values.append(value)
+                ~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: invalid use of mutating method on rvalue of type 'List[V]'
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: failed to infer implicit parameter 'mut' of argument 'elements' type 'Origin'
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:126:35: note: failed to infer parameter #2, parameter isn't used in any argument
+                self.values.append(value)
+                ~~~~~~~~~~~~~~~~~~^~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:127:21: error: expression must be mutable for in-place operator destination
+                self.count += 1
+                ~~~~^~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:128:41: error: no matching method in call to 'store'
+                self.slot_to_index.store(slot, SIMD[KeyCountType, 1](self.keys.count))
+                ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: could not deduce positional-only parameter #6 of callee 'store'
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:128:69: note: failed to infer parameter #6, parameter inferred to two different values: 'uint32' and 'KeyCountType', try `rebind` them to one type if they will be concretized to the same type
+                self.slot_to_index.store(slot, SIMD[KeyCountType, 1](self.keys.count))
+                                               ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: could not deduce positional-only parameter #5 of callee 'store'
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:128:69: note: failed to infer parameter #5, parameter inferred to two different values: 'uint32' and 'KeyCountType', try `rebind` them to one type if they will be concretized to the same type
+                self.slot_to_index.store(slot, SIMD[KeyCountType, 1](self.keys.count))
+                                               ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 2 positional arguments, got 3
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:133:35: error: invalid call to '__eq__': could not deduce parameter 'dtype' of parent struct 'SIMD'
+                if other_key_hash == key_hash:
+                   ~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note:  struct declared here
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:133:38: note: failed to infer parameter #0, parameter inferred to two different values: 'uint32' and 'KeyCountType', try `rebind` them to one type if they will be concretized to the same type
+                if other_key_hash == key_hash:
+                                     ^~~~~~~~
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: function declared here
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:188:30: error: use of unknown declaration 'DTypePointer'
+        self.slot_to_index = DTypePointer[KeyCountType].alloc(self.capacity)
+                             ^~~~~~~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:194:26: error: use of unknown declaration 'DTypePointer'
+            key_hashes = DTypePointer[KeyCountType].alloc(self.capacity)
+                         ^~~~~~~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:211:43: error: cannot implicitly convert 'SIMD[uint32, 1]' value to 'SIMD[KeyCountType, 1]'
+                key_hash = self.key_hashes[i]
+                           ~~~~~~~~~~~~~~~^~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:213:43: error: use of unknown declaration 'int'
+                key_hash = hash(self.keys[int(old_slot_to_index[i] - 1)]).cast[KeyCountType]()
+                                          ^~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:226:36: error: cannot implicitly convert 'SIMD[KeyCountType, 1]' value to 'SIMD[uint32, 1]'
+                key_hashes[slot] = key_hash  
+                                   ^~~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:236:31: error: invalid call to 'reset': invalid use of mutating method on rvalue of type 'SingleKeyBuilder'
+        self.key_builder.reset()
+        ~~~~~~~~~~~~~~~~~~~~~~^~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:6:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/single_key_builder.mojo:71:8: note: function declared here
+    fn reset(mut self):
+       ^
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:6:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/single_key_builder.mojo:48:59: error: cannot implicitly convert 'DType' value to 'AnyType' in type parameter
+    fn add_buffer[T: DType]( self, pointer: UnsafePointer[T], size: Int):
+                                                          ^
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:237:19: error: invalid call to 'accept': could not deduce parameter 'T' of callee 'accept'
+        key.accept(self.key_builder)
+        ~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:237:24: note: failed to infer parameter 'T', argument type 'SingleKeyBuilder' does not conform to trait 'KeysBuilder'
+        key.accept(self.key_builder)
+                   ~~~~^~~~~~~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:4:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/keys_container.mojo:5:8: note: function declared here
+    fn accept[T: KeysBuilder](self, keys_builder: T): ...
+       ^
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:283:29: error: invalid call to '__eq__': could not deduce parameter 'dtype' of parent struct 'SIMD'
+                if key_hash == other_key_hash:
+                   ~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note:  struct declared here
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:283:32: note: failed to infer parameter #0, parameter inferred to two different values: 'KeyCountType' and 'uint32', try `rebind` them to one type if they will be concretized to the same type
+                if key_hash == other_key_hash:
+                               ^~~~~~~~~~~~~~
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: function declared here
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:5:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/ahasher.mojo:72:13: error: expression must be mutable in assignment
+        self.buffer = (self.buffer + length) * MULTIPLE
+        ~~~~^~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:5:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/ahasher.mojo:75:66: error: cannot pass 'DType' value, expected 'AnyType' in call parameter
+                var tail = data.offset(length - 16).bitcast[DType.uint64]().load[width=2]()
+                                                            ~~~~~^~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:5:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/ahasher.mojo:76:34: error: invalid call to 'large_update': invalid use of mutating method on rvalue of type 'AHasher'
+                self.large_update(tail)
+                ~~~~~~~~~~~~~~~~~^~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:5:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/ahasher.mojo:54:8: note: function declared here
+    fn large_update(mut self, new_data: U128):
+       ^
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:5:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/ahasher.mojo:79:66: error: cannot pass 'DType' value, expected 'AnyType' in call parameter
+                    var block = data.offset(offset).bitcast[DType.uint64]().load[width=2]()
+                                                            ~~~~~^~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:5:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/ahasher.mojo:80:38: error: invalid call to 'large_update': invalid use of mutating method on rvalue of type 'AHasher'
+                    self.large_update(block)
+                    ~~~~~~~~~~~~~~~~~^~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:5:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/ahasher.mojo:54:8: note: function declared here
+    fn large_update(mut self, new_data: U128):
+       ^
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:5:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/ahasher.mojo:83:43: error: cannot pass 'DType' value, expected 'AnyType' in call parameter
+                var a = data.bitcast[DType.uint64]().load()
+                                     ~~~~~^~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:5:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/ahasher.mojo:84:62: error: cannot pass 'DType' value, expected 'AnyType' in call parameter
+                var b = data.offset(length - 8).bitcast[DType.uint64]().load()
+                                                        ~~~~~^~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:5:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/ahasher.mojo:85:39: error: no matching function in initialization
+                self.large_update(U128(a, b))
+                                  ~~~~^~~~~~
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 0 positional arguments, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2 (4 more notes omitted.)
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:5:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/ahasher.mojo:88:30: error: invalid call to 'large_update': invalid use of mutating method on rvalue of type 'AHasher'
+            self.large_update(value)
+            ~~~~~~~~~~~~~~~~~^~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:5:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/ahasher.mojo:54:8: note: function declared here
+    fn large_update(mut self, new_data: U128):
+       ^
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:5:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/ahasher.mojo:24:39: error: cannot pass 'DType' value, expected 'AnyType' in call parameter
+            var a = data.bitcast[DType.uint32]().load().cast[DType.uint64]()
+                                 ~~~~~^~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:5:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/ahasher.mojo:25:58: error: cannot pass 'DType' value, expected 'AnyType' in call parameter
+            var b = data.offset(length - 4).bitcast[DType.uint32]().load().cast[DType.uint64]()
+                                                    ~~~~~^~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:5:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/ahasher.mojo:26:24: error: no matching function in initialization
+            return U128(a, b)
+                   ~~~~^~~~~~
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 0 positional arguments, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2 (4 more notes omitted.)
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:5:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/ahasher.mojo:28:39: error: cannot pass 'DType' value, expected 'AnyType' in call parameter
+            var a = data.bitcast[DType.uint16]().load().cast[DType.uint64]()
+                                 ~~~~~^~~~~~~
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/__init__.mojo:1:
+Included from /home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/dict.mojo:5:
+/home/daniel/exp/cnn/mojo-bpe/libs/compact_dict/generic_dict/ahasher.mojo:30:24: error: no matching function in initialization
+            return U128(a, b)
+                   ~~~~^~~~~~
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 0 positional arguments, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/dict.mojo:1:1: note: candidate not viable: expected at most 1 positional argument, got 2 (4 more notes omitted.)
+from libs.compact_dict.generic_dict import Dict, Keyable, KeysBuilder
+^
+/home/daniel/exp/cnn/mojo-bpe/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module
